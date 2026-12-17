@@ -38,6 +38,42 @@
                         linear-gradient(to bottom, rgba(0, 210, 255, 0.06) 1px, transparent 1px);
       background-size: 32px 32px;
     }
+
+    /* Scrollbar personalizada */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070D17;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1A2942;
+      border-radius: 9999px;
+      border: 2px solid #070D17;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #00D2FF;
+    }
+
+    /* Efecto de aparición al hacer scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Brillo sutil en tarjetas */
+    .glow-card {
+      transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+    }
+    .glow-card:hover {
+      box-shadow: 0 12px 30px -10px rgba(0, 210, 255, 0.18);
+      transform: translateY(-2px);
+    }
   </style>
 </head>
 <body class="bg-navy-900 text-slate-200 font-sans antialiased selection:bg-cyan-500 selection:text-navy-950">
@@ -72,12 +108,31 @@
         <a href="#contacto" class="hover:text-cyan-400 transition">Contacto</a>
       </nav>
 
-      <!-- CTA Header -->
-      <a href="https://wa.me/5212298506328?text=Hola%20P%C3%ADxeles%20IT,%20me%20gustar%C3%ADa%20cotizar%20un%20proyecto"
-         target="_blank"
-         class="bg-cyan-500 hover:bg-cyan-400 text-navy-950 font-semibold text-sm px-4 py-2 rounded-lg transition shadow-lg shadow-cyan-500/20">
-        Cotizar ahora
-      </a>
+      <!-- Botones derecha -->
+      <div class="flex items-center gap-3">
+        <a href="https://wa.me/5212298506328?text=Hola%20P%C3%ADxeles%20IT,%20me%20gustar%C3%ADa%20cotizar%20un%20proyecto"
+           target="_blank"
+           class="bg-cyan-500 hover:bg-cyan-400 text-navy-950 font-semibold text-sm px-4 py-2 rounded-lg transition shadow-lg shadow-cyan-500/20">
+          Cotizar ahora
+        </a>
+
+        <!-- Botón menú móvil -->
+        <button id="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false"
+                class="md:hidden p-2 rounded-lg bg-navy-800 border border-slate-700 text-slate-200 hover:text-cyan-400 transition">
+          <svg id="menu-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú desplegable móvil -->
+    <div id="mobile-menu" class="hidden md:hidden bg-navy-950 border-t border-slate-800 px-4 py-4 space-y-3 text-sm font-medium text-slate-300">
+      <a href="#portafolio" class="block py-1.5 hover:text-cyan-400 transition">Portafolio</a>
+      <a href="#certificados" class="block py-1.5 hover:text-cyan-400 transition">Certificados</a>
+      <a href="#servicios" class="block py-1.5 hover:text-cyan-400 transition">Servicios</a>
+      <a href="#paquetes" class="block py-1.5 hover:text-cyan-400 transition">Paquetes</a>
+      <a href="#contacto" class="block py-1.5 hover:text-cyan-400 transition">Contacto</a>
     </div>
   </header>
 
@@ -114,17 +169,16 @@
   <!-- PORTAFOLIO -->
   <section id="portafolio" class="py-20 bg-navy-950/60 border-b border-slate-800/80">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="text-center max-w-2xl mx-auto mb-14">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
         <h2 class="text-3xl sm:text-4xl font-bold text-white">Proyectos Destacados</h2>
         <p class="mt-3 text-slate-400">Algunos de los sitios web que hemos desarrollado y optimizado para clientes reales.</p>
       </div>
 
       <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
         <!-- Proyecto 1: M.A.M Construction -->
-        <article class="bg-navy-800 rounded-2xl border border-slate-800 overflow-hidden flex flex-col hover:border-cyan-500/50 transition group">
-          <!-- Imagen del proyecto: Guarda tu captura en "picture/proyecto-mam.jpg" -->
+        <article class="reveal glow-card bg-navy-800 rounded-2xl border border-slate-800 overflow-hidden flex flex-col hover:border-cyan-500/50 group">
           <div class="aspect-video bg-navy-900 relative overflow-hidden flex items-center justify-center border-b border-slate-800">
-            <img src="picture/proyecto-mam.jpg" alt="Sitio web M.A.M Construction LLC"
+            <img src="picture/pictureproyecto-mam.jpg" alt="Sitio web M.A.M Construction LLC"
                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                  class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
             <div class="hidden flex-col items-center justify-center text-slate-500 p-6 text-center">
@@ -153,10 +207,9 @@
         </article>
 
         <!-- Proyecto 2: Enfermeras Isara -->
-        <article class="bg-navy-800 rounded-2xl border border-slate-800 overflow-hidden flex flex-col hover:border-cyan-500/50 transition group">
-          <!-- Imagen del proyecto: Guarda tu captura en "picture/proyecto-isara.jpg" -->
+        <article class="reveal glow-card bg-navy-800 rounded-2xl border border-slate-800 overflow-hidden flex flex-col hover:border-cyan-500/50 group">
           <div class="aspect-video bg-navy-900 relative overflow-hidden flex items-center justify-center border-b border-slate-800">
-            <img src="picture/proyecto-isara.jpg" alt="Sitio web Enfermeras Isara"
+            <img src="picture/pictureproyecto-isara.jpg" alt="Sitio web Enfermeras Isara"
                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
                  class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
             <div class="hidden flex-col items-center justify-center text-slate-500 p-6 text-center">
@@ -185,7 +238,7 @@
         </article>
 
         <!-- Proyecto 3: Plantilla / Tu próximo proyecto -->
-        <article class="bg-navy-800/50 rounded-2xl border border-dashed border-slate-700 p-6 flex flex-col items-center justify-center text-center">
+        <article class="reveal glow-card bg-navy-800/50 rounded-2xl border border-dashed border-slate-700 hover:border-cyan-500/50 p-6 flex flex-col items-center justify-center text-center">
           <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 text-2xl font-bold mb-4">
             +
           </div>
@@ -203,14 +256,14 @@
 
       <!-- SUBSECCIÓN: CERTIFICADOS DENTRO DEL PORTAFOLIO -->
       <div id="certificados" class="mt-20 pt-16 border-t border-slate-800/80">
-        <div class="text-center max-w-2xl mx-auto mb-12">
+        <div class="text-center max-w-2xl mx-auto mb-12 reveal">
           <h3 class="text-2xl sm:text-3xl font-bold text-white">Certificados y Acreditaciones</h3>
           <p class="mt-2 text-slate-400 text-sm sm:text-base">Formación concluida que respalda nuestros conocimientos en redes, tecnología y herramientas profesionales.</p>
         </div>
 
         <div class="grid md:grid-cols-3 gap-6">
           <!-- Certificado Cisco -->
-          <div class="bg-navy-800 p-6 rounded-2xl border border-cyan-500/40 flex flex-col hover:border-cyan-400 transition shadow-lg shadow-cyan-500/5">
+          <div class="reveal glow-card bg-navy-800 p-6 rounded-2xl border border-cyan-500/40 flex flex-col hover:border-cyan-400 shadow-lg shadow-cyan-500/5">
             <div class="flex items-center justify-between gap-2 mb-4">
               <span class="w-10 h-10 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -229,7 +282,7 @@
           </div>
 
           <!-- Certificado Microsoft Office -->
-          <div class="bg-navy-800 p-6 rounded-2xl border border-slate-800 flex flex-col hover:border-cyan-500/40 transition">
+          <div class="reveal glow-card bg-navy-800 p-6 rounded-2xl border border-slate-800 flex flex-col hover:border-cyan-500/40">
             <div class="flex items-center justify-between gap-2 mb-4">
               <span class="w-10 h-10 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -248,7 +301,7 @@
           </div>
 
           <!-- Certificado Inglés -->
-          <div class="bg-navy-800 p-6 rounded-2xl border border-slate-800 flex flex-col hover:border-cyan-500/40 transition">
+          <div class="reveal glow-card bg-navy-800 p-6 rounded-2xl border border-slate-800 flex flex-col hover:border-cyan-500/40">
             <div class="flex items-center justify-between gap-2 mb-4">
               <span class="w-10 h-10 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -273,14 +326,14 @@
   <!-- SERVICIOS -->
   <section id="servicios" class="py-20 border-b border-slate-800/80">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="text-center max-w-2xl mx-auto mb-14">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
         <h2 class="text-3xl sm:text-4xl font-bold text-white">Nuestras Áreas de Servicio</h2>
         <p class="mt-3 text-slate-400">Soluciones integrales para que tu presencia digital y tu equipo de trabajo nunca se detengan.</p>
       </div>
 
       <div class="grid md:grid-cols-2 gap-8">
         <!-- Bloque Web -->
-        <div class="bg-navy-800 p-8 rounded-2xl border border-slate-800">
+        <div class="reveal glow-card bg-navy-800 p-8 rounded-2xl border border-slate-800 hover:border-cyan-500/40">
           <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 mb-5">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9" />
@@ -298,7 +351,7 @@
         </div>
 
         <!-- Bloque Soporte y Redes -->
-        <div class="bg-navy-800 p-8 rounded-2xl border border-slate-800">
+        <div class="reveal glow-card bg-navy-800 p-8 rounded-2xl border border-slate-800 hover:border-cyan-500/40">
           <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 mb-5">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
@@ -321,14 +374,14 @@
   <!-- PAQUETES WEB -->
   <section id="paquetes" class="py-20 bg-navy-950/60 border-b border-slate-800/80">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="text-center max-w-2xl mx-auto mb-14">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
         <h2 class="text-3xl sm:text-4xl font-bold text-white">Paquetes de Desarrollo Web</h2>
         <p class="mt-3 text-slate-400">Planes claros y adaptados a la etapa de tu negocio.</p>
       </div>
 
       <div class="grid md:grid-cols-3 gap-8">
         <!-- Plan 1 -->
-        <div class="bg-navy-800 p-7 rounded-2xl border border-slate-800 flex flex-col">
+        <div class="reveal glow-card bg-navy-800 p-7 rounded-2xl border border-slate-800 hover:border-cyan-500/40 flex flex-col">
           <h3 class="text-lg font-bold text-white">Landing Page</h3>
           <p class="text-xs text-slate-400 mt-1">Ideal para profesionistas y negocios locales</p>
           <div class="my-5">
@@ -350,7 +403,7 @@
         </div>
 
         <!-- Plan 2 (Destacado) -->
-        <div class="bg-navy-800 p-7 rounded-2xl border-2 border-cyan-500 flex flex-col relative shadow-xl shadow-cyan-500/10">
+        <div class="reveal glow-card bg-navy-800 p-7 rounded-2xl border-2 border-cyan-500 flex flex-col relative shadow-xl shadow-cyan-500/10">
           <span class="absolute -top-3 right-6 bg-cyan-500 text-navy-950 text-xs font-bold px-3 py-0.5 rounded-full">
             Más solicitado
           </span>
@@ -375,7 +428,7 @@
         </div>
 
         <!-- Plan 3 -->
-        <div class="bg-navy-800 p-7 rounded-2xl border border-slate-800 flex flex-col">
+        <div class="reveal glow-card bg-navy-800 p-7 rounded-2xl border border-slate-800 hover:border-cyan-500/40 flex flex-col">
           <h3 class="text-lg font-bold text-white">Catálogo / Tienda</h3>
           <p class="text-xs text-slate-400 mt-1">Ideal para vender productos en línea</p>
           <div class="my-5">
@@ -396,15 +449,16 @@
           </a>
         </div>
       </div>
-          <p class="mt-8 text-center text-xs text-slate-500">
-              * Los precios no incluyen dominio ni hosting anual (se cotizan aparte según las necesidades del proyecto).
-          </p>
+
+      <p class="mt-8 text-center text-xs text-slate-500 reveal">
+        * Los precios no incluyen dominio ni hosting anual (se cotizan aparte según las necesidades del proyecto).
+      </p>
     </div>
   </section>
 
   <!-- CONTACTO / FOOTER -->
   <footer id="contacto" class="py-16 bg-navy-950">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center reveal">
       <h2 class="text-2xl sm:text-3xl font-bold text-white">¿Listo para iniciar tu proyecto?</h2>
       <p class="mt-3 text-slate-400 text-sm sm:text-base">
         Escríbenos directamente y recibe asesoría y cotización sin compromiso.
@@ -428,10 +482,73 @@
       </div>
 
       <div class="mt-12 pt-8 border-t border-slate-800/80 text-xs text-slate-500">
-        &copy; 2026 <strong class="text-slate-300">Píxeles IT</strong> &middot; Desarrollo Web, Redes y Soporte Técnico. Todos los derechos reservados.
+        &copy; <span id="current-year">2026</span> <strong class="text-slate-300">Píxeles IT</strong> &middot; Desarrollo Web, Redes y Soporte Técnico. Todos los derechos reservados.
       </div>
     </div>
   </footer>
+
+  <!-- BOTÓN FLOTANTE VOLVER ARRIBA -->
+  <button id="back-to-top" type="button" aria-label="Volver arriba"
+          class="fixed bottom-6 right-6 z-40 p-3 rounded-full bg-cyan-500 hover:bg-cyan-400 text-navy-950 shadow-lg shadow-cyan-500/30 opacity-0 pointer-events-none transition-all duration-300">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <!-- JAVASCRIPT -->
+  <script>
+    // 1. Menú móvil
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuIcon = document.getElementById('menu-icon');
+
+    menuBtn.addEventListener('click', () => {
+      const isOpen = !mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      menuBtn.setAttribute('aria-expanded', String(!isOpen));
+      menuIcon.innerHTML = isOpen
+        ? '<path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />'
+        : '<path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />';
+    });
+
+    // Cerrar menú móvil al tocar un enlace
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        menuIcon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />';
+      });
+    });
+
+    // 2. Animación de entrada al hacer scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // 3. Botón "Volver arriba"
+    const backToTop = document.getElementById('back-to-top');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 400) {
+        backToTop.classList.remove('opacity-0', 'pointer-events-none');
+      } else {
+        backToTop.classList.add('opacity-0', 'pointer-events-none');
+      }
+    });
+
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // 4. Año automático en el footer
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+  </script>
 
 </body>
 </html>
